@@ -1,0 +1,25 @@
+[
+    {
+        "type": "listener",
+        "name": "main",
+        "address": "0.0.0.0",
+        "port": 8082
+    },
+    {
+        "type": "service",
+        "name": "example",
+        "listener": "main",
+        "backend": {
+            "addr": "host.docker.internal",
+            "port": 8050
+        },
+        "routes": [
+            {
+                "match": {"prefix": "/"}
+            }
+        ],
+        "domains": [
+            "foo.bar.tld"
+        ]
+    }
+]

@@ -1,0 +1,39 @@
+node:
+  cluster: test-cluster
+  id: test-id
+
+dynamic_resources:
+  cds_config:
+    api_config_source:
+      api_type: REST
+      transport_api_version: V3
+      cluster_names: [controlplane]
+      refresh_delay: 5s
+  lds_config:
+    api_config_source:
+      api_type: REST
+      transport_api_version: V3
+      cluster_names: [controlplane]
+      refresh_delay: 5s
+
+static_resources:
+  clusters:
+  - type: STRICT_DNS
+    name: controlplane
+    connect_timeout: 5s
+    dns_lookup_family: V4_ONLY
+    load_assignment:
+      cluster_name: controlplane
+      endpoints:
+      - lb_endpoints:
+        - endpoint:
+            address:
+              socket_address:
+                address: host.docker.internal
+                port_value: 8050
+
+admin:
+  address:
+    socket_address:
+      address: 0.0.0.0
+      port_value: 9000
